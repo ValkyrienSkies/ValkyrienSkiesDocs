@@ -25,6 +25,8 @@ It's recommended that you:
   > IDEs other than IntelliJ IDEA have poor support for Minecraft modding gradle plugins, Kotlin, and are uncommon in
   > the modding community, which will make your life difficult. 
 
+[![Latest Release](https://img.shields.io/github/v/release/ValkyrienSkies/Valkyrien-Skies-2?display_name=tag&label=%20)](https://github.com/ValkyrienSkies/Valkyrien-Skies-2/releases/latest)
+[![Latest Commit](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FValkyrienSkies%2FValkyrien-Skies-2%2Fcommits%2F1.20.1%2Fmain&query=%24.sha&label=%20&color=blue)](https://github.com/ValkyrienSkies/Valkyrien-Skies-2/commits/1.20.1/main)
 
 ## How to add Valkyrien Skies to ForgeGradle
 
@@ -36,8 +38,20 @@ It's recommended that you:
     <code-block lang="Groovy">
     dependencies {
         // ... your other dependencies
-        implementation("%maven_version%") {
-            transitive = false
+        implementation("org.valkyrienskies.core:api:${vs_core_version}") { transitive = false
+        exclude group: 'org.joml', module: ''
+        }
+        implementation("org.valkyrienskies.core:internal:${vs_core_version}") { transitive = false
+            exclude group: 'org.joml', module: ''
+        }
+        implementation("org.valkyrienskies.core:util:${vs_core_version}") { transitive = false
+            exclude group: 'org.joml', module: ''
+        }
+        implementation("org.valkyrienskies.core:impl:${vs_core_version}") { transitive = false
+            exclude group: 'org.joml', module: ''
+        }
+        implementation fg.deobf("org.valkyrienskies:valkyrienskies-120-forge:${vs2_version}") { transitive = false
+            exclude group: 'org.valkyrienskies.core', module: ''
         }
     }
     </code-block>
