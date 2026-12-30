@@ -1,4 +1,4 @@
-# What&apos;s new in VS 2.5
+# What's new in VS 2.5
 
 > Developers: see the [migration guide](How-to-migrate-to-VS-2-5.md) for instructions on how to update your addons and
 > mods.
