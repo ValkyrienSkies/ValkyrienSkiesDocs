@@ -24,10 +24,7 @@ It's recommended that you:
 - Do not use Eclipse, Visual Studio Code or any other IDE. 
   > IDEs other than IntelliJ IDEA have poor support for Minecraft modding gradle plugins, Kotlin, and are uncommon in
   > the modding community, which will make your life difficult. 
-
-[![Latest Release](https://img.shields.io/github/v/release/ValkyrienSkies/Valkyrien-Skies-2?display_name=tag&label=%20)](https://github.com/ValkyrienSkies/Valkyrien-Skies-2/releases/latest)
-[![Latest Commit](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FValkyrienSkies%2FValkyrien-Skies-2%2Fcommits%2F1.20.1%2Fmain&query=%24.sha&label=%20&color=blue)](https://github.com/ValkyrienSkies/Valkyrien-Skies-2/commits/1.20.1/main)
-
+  
 ## How to add Valkyrien Skies to ForgeGradle
 
 1. Open your `build.gradle` (Groovy) or `build.gradle.kts` (Kotlin) file.
@@ -67,3 +64,16 @@ It's recommended that you:
     </code-block>
     </tab>
     </tabs>
+
+Your `vs2_version` gradle property should be in the format `release+hash` (where `hash` is cut off to 10 characters). 
+Or if you're using a release version, just the `release` with no hash should work.
+
+Examples: 
+- `2.4.13+e2c8719fde` (points to [this commit](https://github.com/ValkyrienSkies/Valkyrien-Skies-2/blob/e2c8719fdebaafd5d33166753d7ff89a1637b557/gradle.properties#L6))
+- `2.4.10` (points to [this release](https://github.com/ValkyrienSkies/Valkyrien-Skies-2/blob/release/2.4.10))
+
+Use the `vs_core_version` from the `gradle.properties` of the public VS version you are using.
+
+Latest public release: [![Latest Release](https://img.shields.io/github/v/release/ValkyrienSkies/Valkyrien-Skies-2?display_name=tag&label=%20)](https://github.com/ValkyrienSkies/Valkyrien-Skies-2/releases/latest)
+
+Latest commit hash: [![Latest Commit](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FValkyrienSkies%2FValkyrien-Skies-2%2Fcommits%2F1.20.1%2Fmain&query=%24.sha&label=%20&color=blue)](https://github.com/ValkyrienSkies/Valkyrien-Skies-2/commits/1.20.1/main)
